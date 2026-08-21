@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم المالك | Techno Space</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23FFD23F'/%3E%3Cpath d='M13 3 5 14h5l-1 7 9-11h-5z' fill='%230B1712'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-shell">
+
+<!-- ============ بوابة الدخول ============ -->
+<div class="admin-login" id="loginGate">
+  <div class="admin-login__card">
+    <div class="admin-login__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.2"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/></svg></div>
+
+    <!-- تسجيل الدخول -->
+    <div id="loginView">
+      <h1>دخول لوحة التحكم</h1>
+      <p>هذه المنطقة مخصّصة لصاحب المتجر فقط.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginUser">اسم المستخدم</label>
+          <input type="text" id="loginUser" required placeholder="اسم المستخدم" autofocus autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="loginPw">كلمة المرور</label>
+          <input type="password" id="loginPw" required placeholder="••••••••" autocomplete="off">
+        </div>
+        <span class="admin-login__error" id="loginError">بيانات الدخول غير صحيحة</span>
+        <button type="submit" class="btn btn--primary btn--block">دخول</button>
+      </form>
+    </div>
+
+    <!-- تم إيقاف الدخول بعد 3 محاولات خاطئة -->
+    <div id="lockedView" hidden>
+      <h1>تم إيقاف تسجيل الدخول</h1>
+      <p>تجاوزت الحد المسموح به لمحاولات الدخول (3 محاولات) على هذا المتصفح، فتم إيقافه لأسباب أمنية ومش هيقبل محاولات تانية.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ محتوى اللوحة ============ -->
+<div id="adminContent" hidden>
+
+<div class="admin-bar">
+  أنت في لوحة تحكم المالك — التعديلات تُحفظ في هذا المتصفح فقط
+  <a href="index.html">عرض المتجر</a>
+  <button type="button" class="admin-bar__logout" id="logoutBtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"/><path d="M13 8l4 4-4 4"/><path d="M17 12H8"/></svg>
+    تسجيل خروج
+  </button>
+</div>
+
+<header class="site-header">
+  <div class="container site-header__bar">
+    <a href="index.html" class="brand">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M13 2 4.2 13.4h5.6L10.4 22 19.8 10h-5.9z"/></svg></span>
+      <span>لوحة التحكم</span>
+    </a>
+    <a href="index.html" class="btn btn--ghost btn--sm">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      عرض المتجر
+    </a>
+  </div>
+</header>
+
+<main class="admin-main">
+  <div class="container">
+    <div style="margin-bottom:32px;">
+      <span class="eyebrow">إعدادات عامة</span>
+      <h1 style="font-size:clamp(24px,3vw,32px);">هوية المتجر</h1>
+      <p style="color:var(--text-muted);margin-top:8px;max-width:60ch;">
+        عدّل اسم المتجر، الشعار التسويقي، ورقم التواصل — وشوف النتيجة في المعاينة المباشرة قبل ما تحفظ.
+      </p>
+    </div>
+
+    <div class="admin-grid">
+      <div class="admin-card">
+        <h2>معلومات المتجر</h2>
+        <p>هذه البيانات بتظهر في الهيدر، الصفحة الرئيسية، والفوتر.</p>
+
+        <form id="settingsForm">
+          <div class="field">
+            <label for="storeName">اسم المتجر</label>
+            <input type="text" id="storeName" maxlength="30" required placeholder="مثال: Techno Space">
+            <span class="char-count"><span id="nameCount">0</span>/30</span>
+          </div>
+
+          <div class="field">
+            <label for="storeTagline">الشعار التسويقي (يظهر أسفل العنوان الرئيسي)
+              <span class="hint">جملة قصيرة تلخّص المتجر، زي "كل إكسسوارات موبايلك في مكان واحد"</span>
+            </label>
+            <textarea id="storeTagline" maxlength="120" required></textarea>
+            <span class="char-count"><span id="taglineCount">0</span>/120</span>
+          </div>
+
+          <div class="field">
+            <label for="storePhone">رقم التواصل (اتصال وواتساب)
+              <span class="hint">يظهر في الفوتر وزر واتساب العائم وأثناء إتمام الطلب</span>
+            </label>
+            <input type="text" id="storePhone" dir="ltr" required placeholder="مثال: 015 58420517">
+          </div>
+
+          <div class="admin-actions">
+            <button type="submit" class="btn btn--primary">حفظ التعديلات</button>
+            <button type="button" id="resetBtn" class="btn btn--ghost">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8"/><path d="M20 4v4h-4"/><path d="M20 12a8 8 0 0 1-13.7 5.7L4 16"/><path d="M4 20v-4h4"/></svg>
+              استعادة الإعدادات الافتراضية
+            </button>
+            <span class="admin-save-msg" id="saveMsg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6"/></svg>
+              تم حفظ الإعدادات بنجاح
+            </span>
+          </div>
+        </form>
+      </div>
+
+      <div class="admin-card preview-card">
+        <span class="preview-label">معاينة مباشرة</span>
+        <div class="preview-header">
+          <span class="brand">
+            <span class="brand__mark"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M13 2 4.2 13.4h5.6L10.4 22 19.8 10h-5.9z"/></svg></span>
+            <span id="previewHeaderName">Techno Space</span>
+          </span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;color:var(--text-faint);"><path d="M3 4h2l2.4 12.2a2 2 0 0 0 2 1.6h7.4a2 2 0 0 0 2-1.6L20.6 8H6.2"/><circle cx="9.5" cy="20.2" r="1.1" fill="currentColor" stroke="none"/><circle cx="17" cy="20.2" r="1.1" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <div class="preview-hero">
+          <span class="brand__mark" style="margin-inline:auto;"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M13 2 4.2 13.4h5.6L10.4 22 19.8 10h-5.9z"/></svg></span>
+          <strong id="previewHeroName">Techno Space</strong>
+          <span id="previewHeroTagline">كل إكسسوارات موبايلك في مكان واحد</span>
+        </div>
+        <p style="font-size:12.5px;color:var(--text-faint);margin-top:16px;" id="previewPhone">
+          رقم التواصل: 015 58420517
+        </p>
+      </div>
+    </div>
+
+    <!-- ============ إدارة المنتجات ============ -->
+    <div class="products-section">
+      <div style="margin-bottom:26px;">
+        <span class="eyebrow">إدارة المخزون</span>
+        <h1 style="font-size:clamp(22px,2.6vw,28px);">المنتجات</h1>
+        <p style="color:var(--text-muted);margin-top:8px;max-width:60ch;">
+          أضف منتج جديد، عدّل سعر أو صورة منتج موجود، أو احذفه نهائيًا من المتجر.
+        </p>
+      </div>
+
+      <div class="products-layout">
+        <div class="admin-card">
+          <div class="form-title-row">
+            <h3 id="formTitle">إضافة منتج جديد</h3>
+            <span class="editing-tag" id="editingTag">وضع التعديل</span>
+          </div>
+
+          <form id="productForm">
+            <div class="field">
+              <label>صورة المنتج <span class="hint">اختياري — بدون صورة هتظهر أيقونة التصنيف بدل الصورة</span></label>
+              <div class="image-upload">
+                <div class="image-upload__preview" id="imagePreview"></div>
+                <div class="image-upload__actions">
+                  <label class="btn btn--ghost btn--sm" style="cursor:pointer;">
+                    اختر صورة
+                    <input type="file" id="imageInput" accept="image/*">
+                  </label>
+                  <button type="button" class="btn btn--ghost btn--sm" id="removeImageBtn">إزالة الصورة</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="productName">اسم المنتج</label>
+              <input type="text" id="productName" maxlength="60" required placeholder="مثال: سماعات بلوتوث لاسلكية">
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="productCategory">التصنيف</label>
+                <select id="productCategory" required></select>
+              </div>
+              <div class="field">
+                <label for="productPrice">السعر (ج.م)</label>
+                <input type="number" id="productPrice" min="0" step="1" required placeholder="299">
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="productOldPrice">السعر قبل الخصم <span class="hint">اختياري — لو موجود هيظهر المنتج في قسم العروض</span></label>
+                <input type="number" id="productOldPrice" min="0" step="1" placeholder="بدون خصم">
+              </div>
+              <div class="field">
+                <label for="productReviews">عدد التقييمات</label>
+                <input type="number" id="productReviews" min="0" step="1" placeholder="0">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="productRating">متوسط التقييم (0 – 5)</label>
+              <input type="number" id="productRating" min="0" max="5" step="0.1" placeholder="4.5">
+            </div>
+
+            <div class="field checkbox-field">
+              <input type="checkbox" id="productBestSeller">
+              <label for="productBestSeller">إظهاره ضمن "الأكثر مبيعًا"</label>
+            </div>
+
+            <div class="admin-actions">
+              <button type="submit" class="btn btn--charge" id="productSubmitBtn">إضافة المنتج</button>
+              <button type="button" class="btn btn--ghost" id="cancelEditBtn" hidden>إلغاء التعديل</button>
+              <span class="admin-save-msg" id="productSaveMsg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6"/></svg>
+                تم الحفظ بنجاح
+              </span>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <h2>المنتجات الحالية</h2>
+          <p><span id="productsCountLabel">0</span> منتج في المتجر الآن</p>
+          <div class="product-list" id="productsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+</div><!-- /adminContent -->
+
+<script src="js/data.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
